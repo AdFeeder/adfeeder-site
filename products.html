@@ -1240,7 +1240,11 @@
   .v2-fb-topx .topx-react { font-size: 11px; }
   @media (max-width: 640px) { .v2-fb { grid-template-columns: minmax(0, 1fr); } }
   /* Facebook & Instagram page hero: one card, pills switch the format (Euan's pick, 7 Dec 2026) */
-  .fb-vis { width: 100%; max-width: 470px; margin-left: auto; min-width: 0; }
+  .fb-vis { width: 100%; max-width: 600px; margin-left: auto; min-width: 0; }
+  /* The hero's background blob sits 100px past the edge; clip (not hidden) so focus can't scroll the hero sideways */
+  main .hero { overflow: clip; }
+  /* Facebook hero: give the previews more of the row (less blank space, 7 Dec 2026) */
+  @media (min-width: 861px) { main .hero.hero-split:has(.fb-vis) { grid-template-columns: 0.9fr 1.1fr; } }
   .fb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .fb-pills button { font: 700 12.5px/1 Poppins, sans-serif; color: #19233a; background: #ffffff; border: 1px solid #d5dae2; border-radius: 20px; padding: 9px 14px; cursor: pointer; }
   .fb-pills button:hover { border-color: #19233a; }
