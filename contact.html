@@ -699,8 +699,9 @@
   @media (max-width: 860px) { nav .nav-links { background: #19233a; box-shadow: 0 24px 48px rgba(0,0,0,0.35); } }
   /* December offer (Euan, 3 Dec 2026; D31) */
   /* Offer bar: fixed under the menu bar on every page, stays while scrolling (Euan, 3 Dec 2026; D31) */
-  html body { padding-top: 46px; }
-  [id] { scroll-margin-top: 160px !important; }
+  /* body padding and jump-link offset made room for the bar; with it off (SHOW_OFFER) only the menu bar counts */
+  html body { padding-top: 0; }
+  [id] { scroll-margin-top: 114px !important; }
   .v2-offerbar { position: fixed; top: 100px; left: 0; right: 0; z-index: 99; height: 46px; display: flex; align-items: center; justify-content: center;
     gap: 10px; padding: 0 16px; background: #e67c69; color: #ffffff; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-decoration: none;
     box-shadow: 0 6px 16px rgba(25,35,58,0.14); }
@@ -711,7 +712,7 @@
   .v2-offerbar:hover .c, .v2-offerbar:focus-visible .c { background: #19233a; color: #ffffff; }
   .v2-offerbar .cs { display: none; }
   @media (max-width: 1100px) { .v2-offerbar .x { display: none; } }
-  @media (max-width: 640px) { html body { padding-top: 58px; } .v2-offerbar { height: 58px; font-size: 0.8rem; line-height: 1.3; gap: 10px; padding: 0 12px; white-space: normal; justify-content: space-between; }
+  @media (max-width: 640px) { .v2-offerbar { height: 58px; font-size: 0.8rem; line-height: 1.3; gap: 10px; padding: 0 12px; white-space: normal; justify-content: space-between; }
     .v2-offerbar .m { text-overflow: clip; } .v2-offerbar .cl { display: none; } .v2-offerbar .cs { display: inline; } .v2-offerbar .c { padding: 4px 11px; margin-left: 2px; } }
   @media (max-width: 420px) { .v2-offerbar svg { display: none; } }
   /* .cta-section p sets its own margin, so this needs the section in the selector to space the note off the buttons */
@@ -930,9 +931,9 @@
   @media (min-width: 1181px) {
     nav { height: 120px !important; }
     nav .logo img { --ink: 84px; }
-    html body { padding-top: 66px; }
+    html body { padding-top: 20px; }
     .v2-offerbar { top: 120px; }
-    [id] { scroll-margin-top: 180px !important; }
+    [id] { scroll-margin-top: 134px !important; }
   }
 
   /* Official Google Partners badge (Google's HTML snippet). Google's rules: keep aspect ratio and colours;
@@ -1344,7 +1345,6 @@
   <a href="book-a-demo.html" class="btn btn-coral">Book a Demo</a>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
 </nav>
-<!-- v2 offer bar --><a class="v2-offerbar" href="book-a-demo-bonus.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span class="m"><span class="l">December offer:</span> 20% off for the life of your contract<span class="x"> when you sign up before the end of December</span>.</span><span class="c"><span class="cl">Claim my 20% discount</span><span class="cs">Claim</span> →</span></a><!-- /v2 offer bar -->
 <span id="main" tabindex="-1"></span>
 
 <!-- CONTACT HERO + FORM -->
