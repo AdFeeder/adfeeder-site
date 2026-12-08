@@ -1062,12 +1062,73 @@
 
   /* credentials strip keeps its own styles; tighten it under the hero */
   .v2 .trustband { padding-top: 34px !important; }
-  /* two badges + three stats: one row when wide, badges over stats when not */
-  .v2 .tb-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .v2 .tb-row .tb-badge { grid-column: span 3; }
-  .v2 .tb-row .tb-stat { grid-column: span 2; }
-  @media (min-width: 1100px) { .v2 .tb-row { grid-template-columns: auto auto repeat(3, minmax(0, 1fr)); } .v2 .tb-row > * { grid-column: auto !important; } }
-  @media (max-width: 600px) { .v2 .tb-row { grid-template-columns: minmax(0, 1fr); } .v2 .tb-row > * { grid-column: auto !important; } }
+  /* four stats beside the Google Partner badge: one row when wide, two by two when not */
+  .v2 .tb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 1100px) { .v2 .tb-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .v2 .tb-row { grid-template-columns: minmax(0, 1fr); } }
+
+  /* AdFeeder logo: the PNG is 400x300 but the logo itself is only the 303x166 box at (42,50), so it showed
+     at about half its height. Negative margins trim the empty padding; --ink is the visible logo height. */
+  nav .logo img, footer img[src$="e8d421c95b4bddef.png"] {
+    --ink: 80px; height: calc(var(--ink) * 300 / 166) !important; width: auto !important; max-width: none;
+    margin: calc(var(--ink) * -50 / 166) calc(var(--ink) * -55 / 166) calc(var(--ink) * -84 / 166) calc(var(--ink) * -42 / 166); }
+  footer img[src$="e8d421c95b4bddef.png"] { --ink: 56px; }
+  @media (max-width: 1180px) { nav .logo img { --ink: 64px; } }
+  /* Desktop: taller menu bar so the bigger logo has room (Euan, 8 Dec 2026: "logo feels too cramped").
+     Nav 100 -> 120px, logo 84px with 18px above and below; offer bar, page offset and jump links move down 20px. */
+  @media (min-width: 1181px) {
+    nav { height: 120px !important; }
+    nav .logo img { --ink: 84px; }
+    html body { padding-top: 66px; }
+    .v2-offerbar { top: 120px; }
+    [id] { scroll-margin-top: 180px !important; }
+  }
+
+  /* Official Google Partners badge (Google's HTML snippet). Google's rules: keep aspect ratio and colours;
+     clear space of at least half the badge's height on every side; never larger or more prominent than
+     AdFeeder's own logo. Google doesn't say whether that's height or size; the badge is sized to cover just
+     under the visible logo's area (Euan, 8 Dec 2026: "we can still get away with larger"):
+     desktop logo 154x84 = ~12,900px2, badge 113x108 = ~12,200px2 (94%);
+     below 1180px logo 117x64 = ~7,500px2, badge 86x82 = ~7,050px2 (94%). */
+  .partner-badge { display: block; flex: none; line-height: 0; }
+  .partner-badge-img { --b: 108px; height: var(--b) !important; width: auto; display: block; }
+  .tb-wrap { display: flex; align-items: center; }
+  .tb-partner { flex: none; padding: 54px 56px 54px 0; border-right: 1px solid #eef0f3; }
+  .tb-main { flex: 1; min-width: 0; padding-left: 56px; }
+  .trustband:has(.tb-wrap) { padding-top: 4px !important; padding-bottom: 12px !important; }
+  /* Everything beside the badge a size smaller, so the badge reads as the main mark (Euan, 8 Dec 2026) */
+  .tb-main .tb-row { gap: 10px; }
+  .tb-main .tb-stat { padding: 3px 10px; border-left-width: 2px; }
+  .tb-main .tb-stat strong, .tb-main .tb-stat.tb-vap strong { font-size: 0.95rem; line-height: 1.25; }
+  .tb-main .tb-stat span { font-size: 0.72rem; line-height: 1.35; }
+  .tb-main .tb-line { margin-top: 10px; font-size: 0.82rem; }
+  .tb-main .tb-plats { margin-top: 10px; padding-top: 10px; gap: 6px 16px; }
+  .tb-main .tb-plats.tb-track { margin-top: 6px; padding-top: 0; }
+  .tb-main .tb-plat { font-size: 0.76rem; gap: 5px; }
+  .tb-main .tb-plat .bi { width: 15px; height: 15px; }
+  .tb-main .tb-plat img.bi[src$='.png'] { width: 17px; }
+  .tb-main .tb-label { font-size: 0.62rem; min-width: 92px; }
+  /* older pages: the badge sits in a row with the Vehicle Ads line, so give it the same clear space */
+  .badges:has(.partner-badge) { column-gap: 56px; row-gap: 0; align-items: center; }
+  .badges .partner-badge { margin: 54px 0; }
+  /* Vehicle Feed Service Provider (Google's term): not an official badge, so plain text like the stats, no Google logo */
+  .tb-stat.tb-vap { text-align: left; }
+  .tb-stat.tb-vap strong { font-size: 1.05rem; }
+  .badges .tb-vap { display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border-left: 3px solid var(--coral, #e67c69); }
+  .badges .tb-vap strong { font-size: 1.05rem; color: #19233a; }
+  .badges .tb-vap span { font-size: 0.85rem; color: #4a5468; }
+  @media (max-width: 1180px) {
+    .partner-badge-img { --b: 82px; }
+    .tb-partner { padding: 41px 44px 41px 0; }
+    .tb-main { padding-left: 44px; }
+    .badges:has(.partner-badge) { column-gap: 44px; }
+    .badges .partner-badge { margin: 41px 0; }
+  }
+  @media (max-width: 760px) {
+    .tb-wrap { flex-direction: column; align-items: flex-start; }
+    .tb-partner { padding: 41px 41px 41px 0; border-right: 0; }
+    .tb-main { padding-left: 0; }
+  }
 
   /* see your own stock */
   .v2-own .v2-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
